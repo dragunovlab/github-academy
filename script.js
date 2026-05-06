@@ -6,6 +6,7 @@ const STORAGE_KEYS = {
   passedCodeLabs: "githubAcademyPassedCodeLabs",
   passedQuizzes: "githubAcademyPassedQuizzes",
   codeDrafts: "githubAcademyCodeDrafts",
+  lessonNotes: "githubAcademyLessonNotes",
   activeLesson: "githubAcademyActiveLesson",
 };
 
@@ -18,7 +19,10 @@ const state = {
   passedCodeLabs: [],
   passedQuizzes: [],
   codeDrafts: {},
+  lessonNotes: {},
   activeLessonId: null,
+  lessonSearch: "",
+  simulatorTab: "overview",
 };
 
 const elements = {
@@ -37,6 +41,10 @@ const elements = {
   skillsCount: document.getElementById("skillsCount"),
   lessonRoadmap: document.getElementById("lessonRoadmap"),
   roadmapCounter: document.getElementById("roadmapCounter"),
+  lessonSearchInput: document.getElementById("lessonSearchInput"),
+  focusLabel: document.getElementById("focusLabel"),
+  jumpToCurrentButton: document.getElementById("jumpToCurrentButton"),
+  exportProgressButton: document.getElementById("exportProgressButton"),
   badgeStatus: document.getElementById("badgeStatus"),
   badgeCard: document.getElementById("badgeCard"),
   lessonMeta: document.getElementById("lessonMeta"),
@@ -45,6 +53,9 @@ const elements = {
   lessonStatusPill: document.getElementById("lessonStatusPill"),
   lessonStepProgress: document.getElementById("lessonStepProgress"),
   lessonSteps: document.getElementById("lessonSteps"),
+  simulatorState: document.getElementById("simulatorState"),
+  simulatorTabs: document.getElementById("simulatorTabs"),
+  simulatorPanel: document.getElementById("simulatorPanel"),
   miniCheckState: document.getElementById("miniCheckState"),
   miniCheckBox: document.getElementById("miniCheckBox"),
   codeLabState: document.getElementById("codeLabState"),
@@ -53,10 +64,16 @@ const elements = {
   quizBox: document.getElementById("quizBox"),
   coachTitle: document.getElementById("coachTitle"),
   coachText: document.getElementById("coachText"),
+  lessonNotes: document.getElementById("lessonNotes"),
+  notesState: document.getElementById("notesState"),
+  completionPanel: document.getElementById("completionPanel"),
+  openCertificateFromCompletion: document.getElementById("openCertificateFromCompletion"),
+  exportFromCompletion: document.getElementById("exportFromCompletion"),
   completeLessonButton: document.getElementById("completeLessonButton"),
   startNextLessonButton: document.getElementById("startNextLessonButton"),
   resetProgressButton: document.getElementById("resetProgressButton"),
   certificatePreviewButton: document.getElementById("certificatePreviewButton"),
+  toast: document.getElementById("toast"),
 };
 
 const payButtons = [
@@ -84,6 +101,7 @@ function restoreState() {
   state.passedCodeLabs = readArray(STORAGE_KEYS.passedCodeLabs);
   state.passedQuizzes = readArray(STORAGE_KEYS.passedQuizzes);
   state.codeDrafts = readObject(STORAGE_KEYS.codeDrafts);
+  state.lessonNotes = readObject(STORAGE_KEYS.lessonNotes);
   state.activeLessonId = localStorage.getItem(STORAGE_KEYS.activeLesson) || null;
 }
 
@@ -113,6 +131,7 @@ function persistState() {
   localStorage.setItem(STORAGE_KEYS.passedCodeLabs, JSON.stringify(state.passedCodeLabs));
   localStorage.setItem(STORAGE_KEYS.passedQuizzes, JSON.stringify(state.passedQuizzes));
   localStorage.setItem(STORAGE_KEYS.codeDrafts, JSON.stringify(state.codeDrafts));
+  localStorage.setItem(STORAGE_KEYS.lessonNotes, JSON.stringify(state.lessonNotes));
   localStorage.setItem(STORAGE_KEYS.activeLesson, state.activeLessonId || "");
 }
 
@@ -128,8 +147,14 @@ function bindEvents() {
   elements.paymentForm?.addEventListener("submit", handlePaymentSubmit);
   elements.resetProgressButton?.addEventListener("click", resetProgress);
   elements.startNextLessonButton?.addEventListener("click", selectNextLesson);
+  elements.jumpToCurrentButton?.addEventListener("click", scrollToWorkspaceTop);
   elements.completeLessonButton?.addEventListener("click", completeCurrentLesson);
+  elements.exportProgressButton?.addEventListener("click", exportProgress);
+  elements.exportFromCompletion?.addEventListener("click", exportProgress);
   elements.certificatePreviewButton?.addEventListener("click", openCertificateModal);
+  elements.openCertificateFromCompletion?.addEventListener("click", openCertificateModal);
+  elements.lessonSearchInput?.addEventListener("input", handleLessonSearch);
+  elements.lessonNotes?.addEventListener("input", handleLessonNotesInput);
 }
 
 function handleModalBackdrop(event) {
@@ -257,8 +282,10 @@ function renderSkills() {
 function renderRoadmap() {
   elements.lessonRoadmap.innerHTML = "";
   elements.roadmapCounter.textContent = `${state.completedLessons.length}/${state.lessons.length}`;
+  elements.focusLabel.textContent = state.lessonSearch ? `Фильтр: ${state.lessonSearch}` : "Все уроки";
 
-  state.lessons.forEach((lesson, index) => {
+  getFilteredLessons().forEach((lesson) => {
+    const index = state.lessons.findIndex((item) => item.id === lesson.id);
     const button = document.createElement("button");
     const locked = !isLessonUnlocked(lesson.id);
     const done = state.completedLessons.includes(lesson.id);
@@ -273,12 +300,18 @@ function renderRoadmap() {
     `;
     button.addEventListener("click", () => {
       state.activeLessonId = lesson.id;
+      state.simulatorTab = "overview";
       persistState();
       renderDashboard();
+      scrollToWorkspaceTop();
     });
 
     elements.lessonRoadmap.appendChild(button);
   });
+
+  if (!elements.lessonRoadmap.children.length) {
+    elements.lessonRoadmap.innerHTML = "<p>По этому фильтру уроки не найдены. Попробуй другой запрос.</p>";
+  }
 }
 
 function renderWorkspace() {
@@ -301,6 +334,8 @@ function renderWorkspace() {
   elements.lessonStepProgress.textContent = `${completedStepCount}/${lesson.steps.length}`;
   elements.coachTitle.textContent = lesson.coach.title;
   elements.coachText.textContent = lesson.coach.text;
+  elements.lessonNotes.value = state.lessonNotes[lesson.id] || "";
+  elements.notesState.textContent = state.lessonNotes[lesson.id] ? "Сохранено локально" : "Автосохранение";
 
   if (!unlocked) {
     elements.lessonStatusPill.textContent = "Locked";
@@ -314,13 +349,53 @@ function renderWorkspace() {
   }
 
   renderLessonSteps(lesson, unlocked);
+  renderSimulator(lesson);
   renderMiniCheck(lesson, unlocked, allStepsDone, passedMiniCheck);
   renderCodeLab(lesson, unlocked, allStepsDone, passedMiniCheck, passedCodeLab);
   renderQuiz(lesson, unlocked, allStepsDone, passedMiniCheck, passedCodeLab, passedQuiz);
+  renderCompletionPanel();
 
   const canComplete = unlocked && allStepsDone && passedMiniCheck && passedCodeLab && passedQuiz && !lessonCompleted;
   elements.completeLessonButton.disabled = !canComplete;
   elements.completeLessonButton.textContent = lessonCompleted ? "Урок завершён" : "Завершить урок";
+}
+
+function renderSimulator(lesson) {
+  const simulator = getLessonSimulator(lesson);
+  const tabs = Object.keys(simulator);
+
+  if (!tabs.includes(state.simulatorTab)) {
+    state.simulatorTab = tabs[0];
+  }
+
+  elements.simulatorTabs.innerHTML = "";
+  tabs.forEach((tabKey) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `simulator-tab ${state.simulatorTab === tabKey ? "active" : ""}`;
+    button.textContent = simulator[tabKey].label;
+    button.addEventListener("click", () => {
+      state.simulatorTab = tabKey;
+      renderWorkspace();
+    });
+    elements.simulatorTabs.appendChild(button);
+  });
+
+  const activeSection = simulator[state.simulatorTab];
+  elements.simulatorState.textContent = activeSection.label;
+  elements.simulatorPanel.innerHTML = `
+    <div class="simulator-shell">
+      <div class="simulator-card">
+        <strong>${activeSection.title}</strong>
+        <p>${activeSection.description}</p>
+      </div>
+      <div class="simulator-list">
+        ${activeSection.items
+          .map((item) => `<div class="simulator-list-item">${item}</div>`)
+          .join("")}
+      </div>
+    </div>
+  `;
 }
 
 function renderLessonSteps(lesson, unlocked) {
@@ -620,10 +695,12 @@ function completeCurrentLesson() {
   const nextLesson = getNextUnlockedCandidate();
   if (nextLesson) {
     state.activeLessonId = nextLesson.id;
+    state.simulatorTab = "overview";
   }
 
   persistState();
   renderDashboard();
+  showToast(`Урок "${lesson.title}" завершён. Отличная работа.`);
 }
 
 function selectNextLesson() {
@@ -647,6 +724,18 @@ function getNextUnlockedCandidate() {
 
 function getLessonById(lessonId) {
   return state.lessons.find((lesson) => lesson.id === lessonId);
+}
+
+function getFilteredLessons() {
+  const query = state.lessonSearch.trim().toLowerCase();
+  if (!query) {
+    return state.lessons;
+  }
+
+  return state.lessons.filter((lesson) => {
+    const haystack = `${lesson.title} ${lesson.description} ${lesson.skill} ${lesson.level}`.toLowerCase();
+    return haystack.includes(query);
+  });
 }
 
 function isLessonUnlocked(lessonId) {
@@ -723,6 +812,7 @@ function handlePaymentSubmit(event) {
   persistState();
   closePaymentModal();
   syncAccessView();
+  showToast("Доступ активирован. Workspace открыт.");
   document.getElementById("dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -733,9 +823,246 @@ function resetProgress() {
   state.passedCodeLabs = [];
   state.passedQuizzes = [];
   state.codeDrafts = {};
+  state.lessonNotes = {};
   state.activeLessonId = state.lessons[0]?.id || null;
+  state.simulatorTab = "overview";
   persistState();
   renderDashboard();
+  showToast("Прогресс сброшен. Можно пройти путь заново.");
+}
+
+function handleLessonSearch(event) {
+  state.lessonSearch = event.target.value;
+  renderRoadmap();
+}
+
+function handleLessonNotesInput(event) {
+  if (!state.activeLessonId) {
+    return;
+  }
+
+  state.lessonNotes[state.activeLessonId] = event.target.value;
+  persistState();
+  elements.notesState.textContent = "Сохранено локально";
+}
+
+function scrollToWorkspaceTop() {
+  document.querySelector(".workspace-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function exportProgress() {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    completedLessons: state.completedLessons,
+    passedMiniChecks: state.passedMiniChecks,
+    passedCodeLabs: state.passedCodeLabs,
+    passedQuizzes: state.passedQuizzes,
+    notes: state.lessonNotes,
+  };
+
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "github-academy-progress.json";
+  link.click();
+  URL.revokeObjectURL(url);
+  showToast("Прогресс экспортирован в JSON.");
+}
+
+function renderCompletionPanel() {
+  const done = state.lessons.length > 0 && state.completedLessons.length === state.lessons.length;
+  elements.completionPanel.classList.toggle("hidden", !done);
+}
+
+let toastTimeoutId = null;
+
+function showToast(message) {
+  if (!elements.toast) {
+    return;
+  }
+
+  elements.toast.textContent = message;
+  elements.toast.classList.remove("hidden");
+  clearTimeout(toastTimeoutId);
+  toastTimeoutId = window.setTimeout(() => {
+    elements.toast.classList.add("hidden");
+  }, 2600);
+}
+
+function getLessonSimulator(lesson) {
+  const defaultSimulator = {
+    overview: {
+      label: "Overview",
+      title: "Project overview",
+      description: "Быстрый снимок проекта, который помогает понять контекст текущего урока.",
+      items: [
+        "Repository: github-academy-demo",
+        "README: onboarding, launch, curriculum",
+        "Main branch: stable learning flow"
+      ],
+    },
+    files: {
+      label: "Files",
+      title: "File tree",
+      description: "Так выглядела бы типичная структура учебного проекта на GitHub.",
+      items: [
+        "src/academy.js",
+        "docs/README.md",
+        "tests/academy.test.js"
+      ],
+    },
+    commits: {
+      label: "Commits",
+      title: "Commit history",
+      description: "Смотри на изменения как на историю решений, а не как на шум.",
+      items: [
+        "feat: add lesson roadmap",
+        "docs: improve README onboarding",
+        "fix: unlock quiz after code lab"
+      ],
+    },
+    prs: {
+      label: "PR",
+      title: "Pull request context",
+      description: "PR связывает код, обсуждение и критерии качества.",
+      items: [
+        "Summary: improve first-time student flow",
+        "Checklist: reviewed, tested, mobile-ready",
+        "Discussion: simplify GitHub terminology for juniors"
+      ],
+    },
+  };
+
+  const overrides = {
+    "github-basics": {
+      overview: {
+        label: "Overview",
+        title: "Что видно новичку на входе",
+        description: "Этот экран учит считывать GitHub как пространство командной разработки.",
+        items: [
+          "Repo owner: open-source-team",
+          "Tabs: Code, Issues, Pull requests, Actions",
+          "Primary goal: понять, где живут код и коммуникация"
+        ],
+      },
+    },
+    repository: {
+      files: {
+        label: "Files",
+        title: "Структура репозитория",
+        description: "Рассматриваем проект сверху вниз, как это делает сильный junior.",
+        items: [
+          "README.md",
+          "src/components/",
+          "public/",
+          "tests/"
+        ],
+      },
+    },
+    readme: {
+      overview: {
+        label: "README",
+        title: "README как входная карта",
+        description: "Здесь должно быть что это, как запустить, как использовать.",
+        items: [
+          "Project value proposition",
+          "Installation steps",
+          "Usage examples"
+        ],
+      },
+    },
+    commits: {
+      commits: {
+        label: "Commits",
+        title: "История коммитов",
+        description: "Такой список помогает видеть ритм и качество работы команды.",
+        items: [
+          "docs: add installation section",
+          "feat: create lesson progress tracker",
+          "fix: correct unlock state for roadmap"
+        ],
+      },
+    },
+    branches: {
+      overview: {
+        label: "Branches",
+        title: "Картина веток",
+        description: "Ветки показывают, как команда изолирует изменения.",
+        items: [
+          "main",
+          "feature/auth-flow",
+          "fix/mobile-header"
+        ],
+      },
+    },
+    "pull-requests": {
+      prs: {
+        label: "PR",
+        title: "PR как контекст изменений",
+        description: "Здесь код встречается с review и решением о merge.",
+        items: [
+          "Summary: implement repository onboarding",
+          "Review: rename vague variables",
+          "Status: approved after changes"
+        ],
+      },
+    },
+    issues: {
+      overview: {
+        label: "Issues",
+        title: "Операционная жизнь проекта",
+        description: "Issues показывают реальные боли и планы команды.",
+        items: [
+          "#12 mobile menu overlaps content",
+          "#18 improve README clarity",
+          "#23 add starter issues for contributors"
+        ],
+      },
+    },
+    fork: {
+      overview: {
+        label: "Fork flow",
+        title: "Как начинается вклад",
+        description: "Fork даёт твою копию проекта перед локальной работой и PR.",
+        items: [
+          "Fork repo into your account",
+          "Clone locally",
+          "Open PR back to upstream"
+        ],
+      },
+    },
+    stars: {
+      overview: {
+        label: "Signals",
+        title: "Stars — только один сигнал",
+        description: "Сильный анализ проекта всегда смотрит на несколько индикаторов сразу.",
+        items: [
+          "Stars: 4.3k",
+          "Recent commits: 2 this week",
+          "Open issues: 14 active"
+        ],
+      },
+    },
+    "reading-code": {
+      files: {
+        label: "Map",
+        title: "Как заходить в чужой код",
+        description: "Строй карту проекта, а не прыгай по случайным файлам.",
+        items: [
+          "1. README.md",
+          "2. src/main.js",
+          "3. config/",
+          "4. routes/"
+        ],
+      },
+    },
+  };
+
+  return {
+    ...defaultSimulator,
+    ...(overrides[lesson.id] || {}),
+  };
 }
 
 init().catch(() => {

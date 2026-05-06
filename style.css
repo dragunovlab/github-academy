@@ -656,6 +656,49 @@ h4,
   border-radius: 16px;
 }
 
+.focus-card,
+.notes-panel,
+.completion-panel {
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.input-label {
+  display: block;
+  margin: 10px 0 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.dashboard-input,
+.notes-editor {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  outline: none;
+}
+
+.dashboard-input {
+  padding: 14px 16px;
+}
+
+.dashboard-input:focus,
+.notes-editor:focus {
+  border-color: rgba(123, 97, 255, 0.55);
+  box-shadow: 0 0 0 4px rgba(123, 97, 255, 0.12);
+}
+
+.focus-actions,
+.completion-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
 .skill-item {
   display: flex;
   gap: 12px;
@@ -760,7 +803,9 @@ h4,
 
 .lesson-panel,
 .interactive-panel,
-.quiz-panel {
+.quiz-panel,
+.notes-panel,
+.completion-panel {
   padding: 22px;
   border-radius: 24px;
   background: rgba(255, 255, 255, 0.028);
@@ -820,6 +865,66 @@ h4,
   display: grid;
   gap: 10px;
   margin-top: 14px;
+}
+
+.simulator-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.simulator-tab {
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.simulator-tab.active {
+  color: white;
+  border-color: rgba(123, 97, 255, 0.34);
+  background: linear-gradient(135deg, rgba(123, 97, 255, 0.18), rgba(50, 169, 255, 0.12));
+}
+
+.simulator-panel {
+  margin-top: 14px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(6, 12, 28, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.simulator-shell {
+  display: grid;
+  gap: 14px;
+}
+
+.simulator-card {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.simulator-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Sora", sans-serif;
+}
+
+.simulator-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.simulator-list-item {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .code-lab-box {
@@ -923,6 +1028,17 @@ h4,
   background: linear-gradient(135deg, rgba(123, 97, 255, 0.15), rgba(50, 169, 255, 0.12));
 }
 
+.notes-editor {
+  min-height: 180px;
+  resize: vertical;
+  padding: 16px;
+  line-height: 1.7;
+}
+
+.completion-panel {
+  background: linear-gradient(135deg, rgba(123, 97, 255, 0.18), rgba(50, 169, 255, 0.16));
+}
+
 .footer {
   display: flex;
   justify-content: space-between;
@@ -998,6 +1114,20 @@ h4,
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  max-width: 360px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  color: white;
+  background: rgba(8, 15, 31, 0.92);
+  border: 1px solid rgba(123, 97, 255, 0.28);
+  box-shadow: var(--shadow);
+  z-index: 80;
 }
 
 @media (max-width: 1180px) {

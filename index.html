@@ -264,6 +264,19 @@
             </div>
           </article>
 
+          <article class="glass-card focus-card">
+            <div class="card-row">
+              <h3>Focus Mode</h3>
+              <span id="focusLabel">Все уроки</span>
+            </div>
+            <label class="input-label" for="lessonSearchInput">Поиск по урокам</label>
+            <input id="lessonSearchInput" class="dashboard-input" type="text" placeholder="README, commits, PR...">
+            <div class="focus-actions">
+              <button id="jumpToCurrentButton" class="secondary-button full-width" type="button">Открыть активный урок</button>
+              <button id="exportProgressButton" class="ghost-button full-width" type="button">Экспорт прогресса</button>
+            </div>
+          </article>
+
           <article class="glass-card checklist-card">
             <div class="card-row">
               <h3>Навыки</h3>
@@ -313,6 +326,17 @@
 
                 <section class="interactive-panel">
                   <div class="card-row">
+                    <h4>Repo Simulator</h4>
+                    <span id="simulatorState">Overview</span>
+                  </div>
+                  <div id="simulatorTabs" class="simulator-tabs"></div>
+                  <div id="simulatorPanel" class="simulator-panel">
+                    <p>В этом блоке будет живой учебный срез GitHub-проекта под текущую тему.</p>
+                  </div>
+                </section>
+
+                <section class="interactive-panel">
+                  <div class="card-row">
                     <h4>Mini-check</h4>
                     <span id="miniCheckState">Не начато</span>
                   </div>
@@ -349,6 +373,24 @@
                   <p id="coachText">
                     Мы объясняем идею маленькими порциями, чтобы новичок не тонул в теории и сразу закреплял понимание.
                   </p>
+                </section>
+
+                <section class="notes-panel">
+                  <div class="card-row">
+                    <h4>Мои заметки</h4>
+                    <span id="notesState">Автосохранение</span>
+                  </div>
+                  <textarea id="lessonNotes" class="notes-editor" placeholder="Запиши, как ты понял тему своими словами. Такие заметки резко ускоряют обучение."></textarea>
+                </section>
+
+                <section id="completionPanel" class="completion-panel hidden">
+                  <p class="eyebrow">Final unlock</p>
+                  <h4>Ты закрыл всю траекторию</h4>
+                  <p>Badge, сертификат и launch-checklist уже готовы. Можно выкладывать это как сильный учебный кейс в портфолио.</p>
+                  <div class="completion-actions">
+                    <button id="openCertificateFromCompletion" class="primary-button" type="button">Открыть сертификат</button>
+                    <button id="exportFromCompletion" class="secondary-button" type="button">Скачать прогресс JSON</button>
+                  </div>
                 </section>
 
                 <button id="completeLessonButton" class="primary-button large full-width" disabled>
@@ -418,6 +460,8 @@
       </div>
     </div>
   </div>
+
+  <div id="toast" class="toast hidden" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>

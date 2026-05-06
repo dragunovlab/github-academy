@@ -10,6 +10,9 @@
 - личный кабинет с roadmap обучения
 - интерактивные уроки по GitHub
 - mini-check, code lab и quiz внутри уроков
+- repo simulator внутри уроков
+- автосохраняемые заметки по урокам
+- экспорт прогресса в JSON
 - badge `GitHub Starter`
 - certificate preview
 - адаптивный интерфейс для desktop и mobile

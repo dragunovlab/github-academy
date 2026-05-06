@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub Academy за $1</title>
+  <meta
+    name="description"
+    content="GitHub Academy за $1 — интерактивный мини-сервис, который помогает новичкам понять GitHub, репозитории, README, ветки, PR и чтение чужого кода за один вечер."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-left"></div>
+  <div class="ambient ambient-right"></div>
+  <div class="grid-noise"></div>
+
+  <header class="topbar container">
+    <a class="brand" href="#hero">
+      <span class="brand-mark">GH</span>
+      <span class="brand-copy">
+        <strong>GitHub Academy</strong>
+        <small>Interactive starter for juniors</small>
+      </span>
+    </a>
+
+    <nav class="topbar-nav">
+      <a href="#curriculum" class="ghost-button">Программа</a>
+      <a href="#experience" class="ghost-button">Как это работает</a>
+      <button id="headerPayButton" class="primary-button">Оплатить $1</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="hero container">
+      <div class="hero-copy glass-card reveal reveal-up">
+        <p class="eyebrow">GitHub Academy за $1</p>
+        <h1>Научись понимать GitHub за 1 вечер</h1>
+        <p class="hero-text">
+          Не просто курс, а интерактивный симулятор для новичка. Ты открываешь урок, проходишь шаги,
+          отвечаешь на вопросы, собираешь прогресс и к концу уже не теряешься в репозиториях, README,
+          коммитах, ветках и pull requests.
+        </p>
+
+        <div class="hero-actions">
+          <button id="heroPayButton" class="primary-button large">Получить доступ за $1</button>
+          <a href="#experience" class="ghost-button large">Посмотреть демо-формат</a>
+        </div>
+
+        <div class="hero-proof">
+          <div class="proof-chip">10 уроков</div>
+          <div class="proof-chip">мини-практика внутри</div>
+          <div class="proof-chip">badge + certificate</div>
+        </div>
+
+        <div class="hero-stats">
+          <article class="stat-card">
+            <strong>15 мин</strong>
+            <span>чтобы перестать бояться интерфейса GitHub</span>
+          </article>
+          <article class="stat-card">
+            <strong>84%</strong>
+            <span>пути закрывается через guided lessons и тесты</span>
+          </article>
+          <article class="stat-card">
+            <strong>$1</strong>
+            <span>символический вход, чтобы пройти до конца</span>
+          </article>
+        </div>
+      </div>
+
+      <div class="hero-stage glass-card reveal reveal-up delay-1">
+        <div class="stage-toolbar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="stage-label">academy-flow.json</span>
+        </div>
+
+        <div class="stage-shell">
+          <div class="stage-sidebar">
+            <p class="stage-kicker">Learning flow</p>
+            <div class="stage-pill active">1. Repo scan</div>
+            <div class="stage-pill">2. README map</div>
+            <div class="stage-pill">3. Branch logic</div>
+            <div class="stage-pill">4. Pull Request review</div>
+          </div>
+
+          <div class="stage-main">
+            <div class="stage-code">
+              <div><span class="token-key">repository</span>: <span class="token-value">"frontend-starter"</span></div>
+              <div><span class="token-key">readme_goal</span>: <span class="token-value">"понять запуск и ценность"</span></div>
+              <div><span class="token-key">commits</span>: <span class="token-value">"история решений"</span></div>
+              <div><span class="token-key">pull_request</span>: <span class="token-value">"предложение изменений"</span></div>
+            </div>
+
+            <div class="stage-highlight">
+              <span>Unlocked reward</span>
+              <strong>GitHub Starter Certificate</strong>
+              <p>Открывается после завершения всей траектории и тестов.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="social-proof container reveal reveal-up delay-2">
+      <div class="proof-panel glass-card">
+        <div>
+          <p class="eyebrow">Почему это цепляет</p>
+          <h2>Формат, который выглядит как маленький SaaS, а не как скучная методичка</h2>
+        </div>
+
+        <div class="proof-metrics">
+          <div class="proof-metric">
+            <strong>Interactive</strong>
+            <span>каждый урок состоит из шагов, quick-check и итогового теста</span>
+          </div>
+          <div class="proof-metric">
+            <strong>Guided</strong>
+            <span>следующий урок открывается логично, не бросая новичка в хаос</span>
+          </div>
+          <div class="proof-metric">
+            <strong>Portfolio-ready</strong>
+            <span>проект выглядит как реальный продукт для GitHub Pages</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="experience container">
+      <div class="section-heading reveal reveal-up">
+        <p class="eyebrow">2.0 Experience</p>
+        <h2>Онбординг, который ведёт пользователя от “я путаюсь” к “я уже ориентируюсь”</h2>
+        <p>
+          Мы показываем не просто контент, а понятный learning journey: вход, навигация, мини-действия,
+          закрепление и награда в конце.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+        <article class="experience-card glass-card reveal reveal-up">
+          <span class="feature-number">01</span>
+          <h3>Guided onboarding</h3>
+          <p>После оплаты пользователь получает понятный стартовый экран: сколько модулей, сколько времени и какой результат впереди.</p>
+        </article>
+        <article class="experience-card glass-card reveal reveal-up delay-1">
+          <span class="feature-number">02</span>
+          <h3>Step-by-step lessons</h3>
+          <p>Внутри урока не каша из текста, а последовательность: идея, сигнал, пример, мини-проверка, итоговый quiz.</p>
+        </article>
+        <article class="experience-card glass-card reveal reveal-up delay-2">
+          <span class="feature-number">03</span>
+          <h3>Visible momentum</h3>
+          <p>Прогресс, streak, skills checklist и сертификат делают обучение живым и мотивирующим.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="curriculum" class="curriculum container">
+      <div class="section-heading reveal reveal-up">
+        <p class="eyebrow">Curriculum</p>
+        <h2>10 уроков, которые закрывают базовый GitHub-мышечный навык</h2>
+      </div>
+
+      <div id="programList" class="program-grid"></div>
+    </section>
+
+    <section class="certificate container reveal reveal-up">
+      <div class="certificate-card glass-card">
+        <div class="certificate-copy">
+          <p class="eyebrow">Final reward</p>
+          <h2>Фейковый, но красивый сертификат для ощущения финала</h2>
+          <p>
+            После завершения всех уроков сервис открывает certificate card, который делает продукт более
+            законченным и приятным для портфолио.
+          </p>
+          <button id="certificatePreviewButton" class="ghost-button">Посмотреть превью сертификата</button>
+        </div>
+
+        <div class="certificate-preview">
+          <div class="certificate-sheet">
+            <span class="certificate-topline">Certificate of Completion</span>
+            <h3>GitHub Starter</h3>
+            <p>awarded for completing the GitHub Academy guided path</p>
+            <div class="certificate-signature">
+              <span>GitHub Academy</span>
+              <strong>Starter Track</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing container reveal reveal-up">
+      <div class="pricing-card glass-card">
+        <div class="pricing-copy">
+          <p class="eyebrow">Simple offer</p>
+          <h2>Один вечер. Один доллар. Один навык, который экономит месяцы путаницы.</h2>
+          <p>
+            Идеально для новичков, стажёров и junior-разработчиков, которые хотят быстро научиться читать GitHub
+            как взрослый инженер.
+          </p>
+        </div>
+
+        <div class="pricing-box">
+          <div class="price">$1</div>
+          <ul class="price-list">
+            <li>Доступ к интерактивному кабинету</li>
+            <li>10 уроков со step-by-step практикой</li>
+            <li>Проверки знаний и прогресс</li>
+            <li>Badge + certificate preview</li>
+          </ul>
+          <button id="pricingPayButton" class="primary-button large full-width">Оплатить $1</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="dashboard container hidden">
+      <div class="dashboard-header reveal reveal-up">
+        <div>
+          <p class="eyebrow">Learning Workspace</p>
+          <h2>Твой GitHub workspace</h2>
+          <p>Проходи урок по шагам, закрепляй понимание через mini-check и открывай следующий модуль.</p>
+        </div>
+
+        <div class="dashboard-header-actions">
+          <button id="startNextLessonButton" class="primary-button">Продолжить путь</button>
+          <button id="resetProgressButton" class="ghost-button">Сбросить прогресс</button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <aside class="dashboard-sidebar">
+          <article class="glass-card progress-card">
+            <div class="card-row">
+              <span>Общий прогресс</span>
+              <strong id="progressPercent">0%</strong>
+            </div>
+            <div class="progress-bar">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="progressText">Оплати доступ и начни с первого guided lesson.</p>
+
+            <div class="mini-metrics">
+              <div class="mini-metric">
+                <span>Уроки</span>
+                <strong id="completedLessons">0/0</strong>
+              </div>
+              <div class="mini-metric">
+                <span>Шаги</span>
+                <strong id="completedSteps">0/0</strong>
+              </div>
+              <div class="mini-metric">
+                <span>Streak</span>
+                <strong id="streakCount">0</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card checklist-card">
+            <div class="card-row">
+              <h3>Навыки</h3>
+              <span id="skillsCount">0/0</span>
+            </div>
+            <div id="skillsChecklist" class="skills-checklist"></div>
+          </article>
+
+          <article class="glass-card roadmap-card">
+            <div class="card-row">
+              <h3>Roadmap</h3>
+              <span id="roadmapCounter">0/0</span>
+            </div>
+            <div id="lessonRoadmap" class="lesson-roadmap"></div>
+          </article>
+
+          <article id="badgeCard" class="glass-card badge-card">
+            <p class="eyebrow">Reward</p>
+            <h3>GitHub Starter</h3>
+            <p>Откроется, когда ты завершишь все уроки и финальные проверки.</p>
+            <div id="badgeStatus" class="badge-status">Locked</div>
+          </article>
+        </aside>
+
+        <section class="workspace">
+          <article class="glass-card workspace-card">
+            <div class="workspace-head">
+              <div>
+                <p id="lessonMeta" class="workspace-kicker">Lesson</p>
+                <h3 id="lessonTitle">Открой первый урок</h3>
+                <p id="lessonDescription" class="workspace-description">
+                  После оплаты здесь появится интерактивный урок с шагами, mini-check и quiz.
+                </p>
+              </div>
+              <div id="lessonStatusPill" class="status-pill">Locked</div>
+            </div>
+
+            <div class="workspace-layout">
+              <div class="workspace-main">
+                <section class="lesson-panel">
+                  <div class="card-row">
+                    <h4>Шаги урока</h4>
+                    <span id="lessonStepProgress">0/0</span>
+                  </div>
+                  <div id="lessonSteps" class="lesson-steps"></div>
+                </section>
+
+                <section class="interactive-panel">
+                  <div class="card-row">
+                    <h4>Mini-check</h4>
+                    <span id="miniCheckState">Не начато</span>
+                  </div>
+                  <div id="miniCheckBox" class="mini-check-box">
+                    <p>Выбери урок слева или нажми “Продолжить путь”.</p>
+                  </div>
+                </section>
+
+                <section class="interactive-panel">
+                  <div class="card-row">
+                    <h4>Code Lab</h4>
+                    <span id="codeLabState">Locked</span>
+                  </div>
+                  <div id="codeLabBox" class="code-lab-box">
+                    <p>После mini-check здесь откроется практическое задание с вводом кода.</p>
+                  </div>
+                </section>
+              </div>
+
+              <aside class="workspace-side">
+                <section class="quiz-panel">
+                  <div class="card-row">
+                    <h4>Итог урока</h4>
+                    <span id="quizState">Locked</span>
+                  </div>
+                  <div id="quizBox" class="quiz-box">
+                    <p>Пройди шаги и mini-check, чтобы открыть финальный вопрос.</p>
+                  </div>
+                </section>
+
+                <section class="coach-panel">
+                  <p class="eyebrow">Coach note</p>
+                  <h4 id="coachTitle">Почему такой формат работает</h4>
+                  <p id="coachText">
+                    Мы объясняем идею маленькими порциями, чтобы новичок не тонул в теории и сразу закреплял понимание.
+                  </p>
+                </section>
+
+                <button id="completeLessonButton" class="primary-button large full-width" disabled>
+                  Завершить урок
+                </button>
+              </aside>
+            </div>
+          </article>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>GitHub Academy за $1 — статический premium SaaS demo для GitHub Pages.</p>
+    <a href="#hero">Наверх</a>
+  </footer>
+
+  <div id="paymentModal" class="modal hidden" aria-hidden="true" role="dialog" aria-labelledby="paymentTitle">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-card glass-card">
+      <button id="closeModalButton" class="modal-close" aria-label="Закрыть">×</button>
+      <p class="eyebrow">Frontend payment mock</p>
+      <h2 id="paymentTitle">Активировать доступ за $1</h2>
+      <p class="modal-copy">
+        Это front-end демонстрация оплаты для GitHub Pages. После подтверждения доступ откроется и сохранится в `LocalStorage`.
+      </p>
+
+      <form id="paymentForm" class="payment-form">
+        <label>
+          Имя на карте
+          <input id="cardName" type="text" placeholder="Alex Developer" required>
+        </label>
+        <label>
+          Номер карты
+          <input id="cardNumber" type="text" placeholder="4242 4242 4242 4242" maxlength="19" required>
+        </label>
+        <div class="form-row">
+          <label>
+            Срок
+            <input id="cardExpiry" type="text" placeholder="12/28" maxlength="5" required>
+          </label>
+          <label>
+            CVC
+            <input id="cardCvc" type="text" placeholder="123" maxlength="3" required>
+          </label>
+        </div>
+        <button type="submit" class="primary-button large full-width">Подтвердить оплату $1</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="certificateModal" class="modal hidden" aria-hidden="true" role="dialog" aria-labelledby="certificateTitle">
+    <div class="modal-backdrop" data-close-certificate="true"></div>
+    <div class="modal-card glass-card certificate-modal-card">
+      <button id="closeCertificateButton" class="modal-close" aria-label="Закрыть">×</button>
+      <p class="eyebrow">Certificate preview</p>
+      <h2 id="certificateTitle">GitHub Starter Certificate</h2>
+      <div class="certificate-sheet large-sheet">
+        <span class="certificate-topline">Certificate of Completion</span>
+        <h3>GitHub Starter</h3>
+        <p>This certificate is awarded for completing the guided GitHub Academy learning path.</p>
+        <div class="certificate-signature">
+          <span>Issued by GitHub Academy</span>
+          <strong>Starter Track</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
